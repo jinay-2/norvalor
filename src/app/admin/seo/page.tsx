@@ -12,20 +12,9 @@ import {
   saveSeoPage,
   type SeoGlobalSettings,
   type SeoPageConfig,
-  type SeoSchemaType,
 } from "@/lib/seoConfig";
 import { isFirebaseConfigured } from "@/lib/firebase";
 import { cn } from "@/lib/utils";
-
-const SCHEMA_TYPES: SeoSchemaType[] = [
-  "None",
-  "Organization",
-  "Service",
-  "WebPage",
-  "FAQ",
-  "LocalBusiness",
-  "Custom",
-];
 
 export default function AdminSeoPage() {
   const [pages, setPages] = useState<SeoPageConfig[]>(DEFAULT_SEO_PAGES);
@@ -197,7 +186,7 @@ export default function AdminSeoPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="sm:col-span-1">
                   <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
                     Robots Index
@@ -233,25 +222,6 @@ export default function AdminSeoPage() {
                     <option value="nofollow" className="bg-[#090e17]">nofollow</option>
                   </select>
                 </div>
-
-                <div className="sm:col-span-1">
-                  <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
-                    Schema Type
-                  </label>
-                  <select
-                    value={currentPage.schemaType}
-                    onChange={(e) =>
-                      updateCurrentPage({ schemaType: e.target.value as SeoSchemaType })
-                    }
-                    className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-brand-500"
-                  >
-                    {SCHEMA_TYPES.map((st) => (
-                      <option key={st} value={st} className="bg-[#090e17]">
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                </div>
               </div>
 
               <div>
@@ -266,26 +236,148 @@ export default function AdminSeoPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Full Open Graph (OG) */}
+              <div className="pt-3 border-t border-white/[0.08] space-y-3">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-brand-400">
+                  Open Graph (OG)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      OG Title
+                    </label>
+                    <input
+                      type="text"
+                      value={currentPage.ogTitle}
+                      onChange={(e) => updateCurrentPage({ ogTitle: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      OG Type
+                    </label>
+                    <select
+                      value={currentPage.ogType || "website"}
+                      onChange={(e) => updateCurrentPage({ ogType: e.target.value })}
+                      className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-brand-500"
+                    >
+                      <option value="website" className="bg-[#090e17]">website</option>
+                      <option value="article" className="bg-[#090e17]">article</option>
+                      <option value="profile" className="bg-[#090e17]">profile</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
-                    OG Title
+                    OG Description
                   </label>
-                  <input
-                    type="text"
-                    value={currentPage.ogTitle}
-                    onChange={(e) => updateCurrentPage({ ogTitle: e.target.value })}
+                  <textarea
+                    rows={2}
+                    value={currentPage.ogDescription}
+                    onChange={(e) => updateCurrentPage({ ogDescription: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      OG Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={currentPage.ogImage}
+                      onChange={(e) => updateCurrentPage({ ogImage: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      OG Image Alt
+                    </label>
+                    <input
+                      type="text"
+                      value={currentPage.ogImageAlt || ""}
+                      onChange={(e) => updateCurrentPage({ ogImageAlt: e.target.value })}
+                      placeholder="Descriptive alt text for social preview"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500 placeholder:text-zinc-600"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      OG URL
+                    </label>
+                    <input
+                      type="text"
+                      value={currentPage.ogUrl || ""}
+                      onChange={(e) => updateCurrentPage({ ogUrl: e.target.value })}
+                      placeholder={`https://norvalor.com${currentPage.path}`}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500 placeholder:text-zinc-600"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      OG Site Name
+                    </label>
+                    <input
+                      type="text"
+                      value={currentPage.ogSiteName || ""}
+                      onChange={(e) => updateCurrentPage({ ogSiteName: e.target.value })}
+                      placeholder="NORVALOR"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500 placeholder:text-zinc-600"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Twitter / X Card */}
+              <div className="pt-3 border-t border-white/[0.08] space-y-3">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-brand-400">
+                  Twitter / X Card
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      Twitter Card Type
+                    </label>
+                    <select
+                      value={currentPage.twitterCard || "summary_large_image"}
+                      onChange={(e) =>
+                        updateCurrentPage({
+                          twitterCard: e.target.value as "summary_large_image" | "summary",
+                        })
+                      }
+                      className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-brand-500"
+                    >
+                      <option value="summary_large_image" className="bg-[#090e17]">summary_large_image</option>
+                      <option value="summary" className="bg-[#090e17]">summary</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
+                      Twitter Title
+                    </label>
+                    <input
+                      type="text"
+                      value={currentPage.twitterTitle}
+                      onChange={(e) => updateCurrentPage({ twitterTitle: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                </div>
                 <div>
                   <label className="block text-[11px] font-mono uppercase text-zinc-400 mb-1.5">
-                    OG Image URL
+                    Twitter Description
                   </label>
-                  <input
-                    type="text"
-                    value={currentPage.ogImage}
-                    onChange={(e) => updateCurrentPage({ ogImage: e.target.value })}
+                  <textarea
+                    rows={2}
+                    value={currentPage.twitterDescription}
+                    onChange={(e) => updateCurrentPage({ twitterDescription: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-sm text-white focus:outline-none focus:border-brand-500"
                   />
                 </div>

@@ -23,6 +23,11 @@ export interface SeoPageConfig {
   ogTitle: string;
   ogDescription: string;
   ogImage: string;
+  ogType?: string;
+  ogImageAlt?: string;
+  ogUrl?: string;
+  ogSiteName?: string;
+  twitterCard?: "summary_large_image" | "summary";
   twitterTitle: string;
   twitterDescription: string;
   schemaType: SeoSchemaType;
