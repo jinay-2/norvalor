@@ -62,48 +62,7 @@ function HangingInteractiveVisual() {
       className="relative w-full max-w-[480px] py-4 px-2 flex flex-col items-center justify-center select-none cursor-grab active:cursor-grabbing"
       style={{ perspective: 1200 }}
     >
-      {/* Hanging Suspension Cables & Mounts */}
-      <div className="w-full flex justify-between px-16 sm:px-20 -mb-1 z-20 pointer-events-none">
-        {/* Left Cable Anchor */}
-        <div className="flex flex-col items-center">
-          <div className="size-2 rounded-full bg-neutral-400 dark:bg-zinc-600 ring-2 ring-brand-500/40 shadow-xs" />
-          <motion.div
-            style={{ rotate: isHovered ? leftCableAngle : 0 }}
-            animate={
-              isHovered
-                ? {}
-                : {
-                    scaleY: [0.92, 1.06, 0.92],
-                    rotate: [0, -1, 0, 1, 0],
-                  }
-            }
-            transition={{ repeat: isHovered ? 0 : Infinity, duration: 6, ease: "easeInOut" }}
-            className="w-[1.5px] h-7 bg-gradient-to-b from-neutral-400 dark:from-white/40 via-neutral-300 dark:via-white/20 to-brand-500/80 origin-top"
-          />
-          <div className="w-2.5 h-1.5 rounded-xs bg-neutral-300 dark:bg-zinc-700 border border-neutral-400/60 dark:border-white/20 shadow-xs" />
-        </div>
-
-        {/* Right Cable Anchor */}
-        <div className="flex flex-col items-center">
-          <div className="size-2 rounded-full bg-neutral-400 dark:bg-zinc-600 ring-2 ring-brand-500/40 shadow-xs" />
-          <motion.div
-            style={{ rotate: isHovered ? rightCableAngle : 0 }}
-            animate={
-              isHovered
-                ? {}
-                : {
-                    scaleY: [1.06, 0.92, 1.06],
-                    rotate: [0, 1, 0, -1, 0],
-                  }
-            }
-            transition={{ repeat: isHovered ? 0 : Infinity, duration: 6, ease: "easeInOut" }}
-            className="w-[1.5px] h-7 bg-gradient-to-b from-neutral-400 dark:from-white/40 via-neutral-300 dark:via-white/20 to-brand-500/80 origin-top"
-          />
-          <div className="w-2.5 h-1.5 rounded-xs bg-neutral-300 dark:bg-zinc-700 border border-neutral-400/60 dark:border-white/20 shadow-xs" />
-        </div>
-      </div>
-
-      {/* Floating Hanging Medical Visual Frame */}
+      {/* Floating Hanging Medical Visual Frame + Attached Suspension Cables */}
       <motion.div
         animate={
           isHovered
@@ -125,8 +84,32 @@ function HangingInteractiveVisual() {
           y: shiftY,
           transformStyle: "preserve-3d",
         }}
-        className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl sm:rounded-3xl border border-neutral-300/80 dark:border-white/15 bg-neutral-950 shadow-2xl overflow-hidden group transition-shadow duration-300 hover:shadow-brand-500/15"
+        className="relative w-full"
       >
+        {/* Attached Suspension Cables & Mounts */}
+        <div className="w-full flex justify-between px-16 sm:px-20 -mb-1 relative z-20 pointer-events-none">
+          {/* Left Cable Anchor */}
+          <div className="flex flex-col items-center">
+            <div className="size-2 rounded-full bg-neutral-400 dark:bg-zinc-600 ring-2 ring-brand-500/40 shadow-xs" />
+            <motion.div
+              style={{ rotate: isHovered ? leftCableAngle : 0 }}
+              className="w-[1.5px] h-7 bg-gradient-to-b from-neutral-400 dark:from-white/40 via-neutral-300 dark:via-white/20 to-brand-500/80 origin-bottom"
+            />
+            <div className="w-2.5 h-1.5 rounded-xs bg-neutral-300 dark:bg-zinc-700 border border-neutral-400/60 dark:border-white/20 shadow-xs" />
+          </div>
+
+          {/* Right Cable Anchor */}
+          <div className="flex flex-col items-center">
+            <div className="size-2 rounded-full bg-neutral-400 dark:bg-zinc-600 ring-2 ring-brand-500/40 shadow-xs" />
+            <motion.div
+              style={{ rotate: isHovered ? rightCableAngle : 0 }}
+              className="w-[1.5px] h-7 bg-gradient-to-b from-neutral-400 dark:from-white/40 via-neutral-300 dark:via-white/20 to-brand-500/80 origin-bottom"
+            />
+            <div className="w-2.5 h-1.5 rounded-xs bg-neutral-300 dark:bg-zinc-700 border border-neutral-400/60 dark:border-white/20 shadow-xs" />
+          </div>
+        </div>
+
+        <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-2xl sm:rounded-3xl border border-neutral-300/80 dark:border-white/15 bg-neutral-950 shadow-2xl overflow-hidden group transition-shadow duration-300 hover:shadow-brand-500/15">
         {/* Dynamic Specular Sheen (Reacts to Cursor Motion) */}
         <motion.div
           className="absolute inset-0 z-30 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -186,6 +169,7 @@ function HangingInteractiveVisual() {
               ISO/IEC 29158 &middot; 4.0/A
             </span>
           </div>
+        </div>
         </div>
       </motion.div>
 
@@ -275,21 +259,21 @@ export default function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.32 }}
-              className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm sm:text-[15px] font-mono text-black dark:text-zinc-200"
+              className="mt-5 sm:mt-6 flex flex-wrap items-center gap-1.5 sm:gap-3 text-[11px] sm:text-[15px] font-mono text-black dark:text-zinc-200"
             >
               {hero.badges[0] && (
-                <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                  <ShieldCheck className="size-4 text-brand-500 shrink-0" /> {hero.badges[0]}
+                <span className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                  <ShieldCheck className="size-3 sm:size-4 text-brand-500 shrink-0" /> {hero.badges[0]}
                 </span>
               )}
               {hero.badges[1] && (
-                <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                  <CheckCircle2 className="size-4 text-brand-500 shrink-0" /> {hero.badges[1]}
+                <span className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                  <CheckCircle2 className="size-3 sm:size-4 text-brand-500 shrink-0" /> {hero.badges[1]}
                 </span>
               )}
               {hero.badges[2] && (
-                <span className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
-                  <Cpu className="size-4 text-brand-500 shrink-0" /> {hero.badges[2]}
+                <span className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-neutral-100 dark:bg-white/[0.03] border border-neutral-200 dark:border-white/[0.06]">
+                  <Cpu className="size-3 sm:size-4 text-brand-500 shrink-0" /> {hero.badges[2]}
                 </span>
               )}
             </motion.div>

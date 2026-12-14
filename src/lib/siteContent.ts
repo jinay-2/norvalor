@@ -308,13 +308,13 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         name: "Scoped projects",
         type: "Fixed fee",
         desc: "Defined deliverables and a set price for quality systems, technical files and validations.",
-        popular: true,
+        popular: false,
       },
       {
         name: "Monthly support",
         type: "Retainer",
         desc: "Ongoing quality and regulatory coverage with a set number of hours each month.",
-        popular: false,
+        popular: true,
       },
       {
         name: "On-demand consulting",

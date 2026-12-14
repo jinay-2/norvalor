@@ -29,10 +29,10 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   const isLoginRoute = pathname === "/admin/login";
 
   useEffect(() => {
-    if (!loading && !isLoginRoute && configured && !user) {
+    if (!loading && !isLoginRoute && !user) {
       router.replace("/admin/login");
     }
-  }, [loading, isLoginRoute, configured, user, router]);
+  }, [loading, isLoginRoute, user, router]);
 
   if (isLoginRoute) {
     return <>{children}</>;
@@ -46,7 +46,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (configured && !user) {
+  if (!user) {
     return null;
   }
 

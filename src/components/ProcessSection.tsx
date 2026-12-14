@@ -66,64 +66,129 @@ export default function ProcessSection() {
                 </p>
               </div>
 
-              {/* Geometric Shapes in Bottom Right */}
-              <div className="mt-2.5 pt-1.5 flex justify-end items-end select-none pointer-events-none">
+              {/* Live Animated SVGs in Bottom Right */}
+              <div className="mt-2.5 pt-1.5 flex justify-end items-end select-none">
                 {step.graphicType === "lines" && (
-                  <div className="flex flex-col gap-1.5 opacity-40 group-hover:opacity-90 transition-opacity duration-300">
-                    <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-brand-500/80 to-brand-500/20 rounded-full" />
-                    <div className="w-14 sm:w-16 h-1 bg-gradient-to-r from-neutral-400/60 dark:from-zinc-500/60 to-transparent rounded-full" />
-                    <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-brand-500/70 to-brand-500/10 rounded-full" />
-                    <div className="w-10 sm:w-12 h-1 bg-gradient-to-r from-neutral-400/50 dark:from-zinc-500/50 to-transparent rounded-full" />
-                  </div>
+                  <svg className="w-18 h-14 sm:w-20 sm:h-14 opacity-90 group-hover:opacity-100 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 56" fill="none">
+                    <circle cx="40" cy="28" r="23" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1" className="text-neutral-400 dark:text-zinc-500" />
+                    <circle cx="40" cy="28" r="15" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="2 3" className="text-neutral-400 dark:text-zinc-500" />
+                    <line x1="17" y1="28" x2="63" y2="28" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" className="text-neutral-400 dark:text-zinc-500" />
+                    <line x1="40" y1="5" x2="40" y2="51" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" className="text-neutral-400 dark:text-zinc-500" />
+                    <g
+                      className="animate-spin"
+                      style={{ transformOrigin: "40px 28px", animationDuration: "3.5s" }}
+                    >
+                      <path d="M40 28 L40 5 A23 23 0 0 1 60 17 Z" fill="#FF9933" fillOpacity="0.22" />
+                      <line x1="40" y1="28" x2="40" y2="5" stroke="#FF9933" strokeWidth="1.5" strokeLinecap="round" />
+                    </g>
+                    <circle cx="40" cy="28" r="2.5" fill="#FF9933" />
+                    <motion.circle
+                      cx="52"
+                      cy="17"
+                      r="2.5"
+                      fill="#FF9933"
+                      animate={{ opacity: [0.15, 1, 0.15], scale: [0.7, 1.4, 0.7] }}
+                      transition={{ duration: 1.75, repeat: Infinity, ease: "easeInOut" }}
+                      style={{ transformOrigin: "52px 17px" }}
+                    />
+                    <motion.circle
+                      cx="29"
+                      cy="37"
+                      r="2"
+                      fill="#FF9933"
+                      animate={{ opacity: [0.15, 1, 0.15], scale: [0.7, 1.3, 0.7] }}
+                      transition={{ duration: 1.75, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
+                      style={{ transformOrigin: "29px 37px" }}
+                    />
+                  </svg>
                 )}
 
                 {step.graphicType === "dots" && (
-                  <div className="grid grid-cols-6 gap-1.5 opacity-35 group-hover:opacity-85 transition-opacity duration-300">
-                    {Array.from({ length: 24 }).map((_, i) => (
-                      <span
-                        key={i}
-                        className={`size-1 sm:size-1.5 rounded-full transition-colors ${
-                          i % 4 === 0
-                            ? "bg-brand-500"
-                            : i % 3 === 0
-                            ? "bg-neutral-400 dark:bg-zinc-400"
-                            : "bg-neutral-300 dark:bg-zinc-700/60"
-                        }`}
-                      />
-                    ))}
-                  </div>
+                  <svg className="w-18 h-14 sm:w-20 sm:h-14 opacity-90 group-hover:opacity-100 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 56" fill="none">
+                    <g
+                      className="animate-spin [transform-box:fill-box] origin-center"
+                      style={{ animationDuration: "8s" }}
+                    >
+                      <circle cx="29" cy="31" r="10" stroke="#FF9933" strokeWidth="2.5" />
+                      <circle cx="29" cy="31" r="13.5" stroke="#FF9933" strokeWidth="3" strokeDasharray="3.5 3.55" />
+                      <circle cx="29" cy="31" r="3.5" fill="#FF9933" />
+                    </g>
+                    <g
+                      className="animate-spin [transform-box:fill-box] origin-center"
+                      style={{ animationDuration: "5.5s", animationDirection: "reverse" }}
+                    >
+                      <circle cx="51" cy="20" r="7" stroke="currentColor" strokeWidth="2" className="text-neutral-400 dark:text-zinc-400" />
+                      <circle cx="51" cy="20" r="10" stroke="currentColor" strokeWidth="2.5" strokeDasharray="3 3.28" className="text-neutral-400 dark:text-zinc-400" />
+                      <circle cx="51" cy="20" r="2.5" fill="currentColor" className="text-neutral-500 dark:text-zinc-300" />
+                    </g>
+                  </svg>
                 )}
 
                 {step.graphicType === "network" && (
-                  <svg className="w-20 h-10 sm:w-24 sm:h-12 opacity-40 group-hover:opacity-90 transition-opacity duration-300" viewBox="0 0 100 50" fill="none">
-                    <circle cx="15" cy="38" r="3.5" fill="#FF9933" />
-                    <circle cx="50" cy="15" r="4" fill="#71717a" />
-                    <circle cx="85" cy="32" r="3.5" fill="#FF9933" />
-                    <circle cx="55" cy="42" r="3" fill="#a1a1aa" />
-                    <line x1="15" y1="38" x2="50" y2="15" stroke="#FF9933" strokeWidth="1.5" strokeOpacity="0.6" />
-                    <line x1="50" y1="15" x2="85" y2="32" stroke="#a1a1aa" strokeWidth="1.5" strokeOpacity="0.5" />
-                    <line x1="15" y1="38" x2="55" y2="42" stroke="#a1a1aa" strokeWidth="1.5" strokeOpacity="0.4" />
-                    <line x1="55" y1="42" x2="85" y2="32" stroke="#a1a1aa" strokeWidth="1.5" strokeOpacity="0.4" />
+                  <svg className="w-20 h-12 sm:w-24 sm:h-14 opacity-90 group-hover:opacity-100 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 100 50" fill="none">
+                    <path d="M12 38 L38 16 L64 32 L88 14" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.5" className="text-neutral-400 dark:text-zinc-500" />
+                    <motion.path
+                      d="M12 38 L38 16 L64 32 L88 14"
+                      stroke="#FF9933"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeDasharray="24 90"
+                      animate={{ strokeDashoffset: [114, 0] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
+                    />
+                    <circle cx="12" cy="38" r="3.5" fill="#FF9933" />
+                    <circle cx="38" cy="16" r="3.5" fill="#71717a" />
+                    <circle cx="64" cy="32" r="3.5" fill="#71717a" />
+                    <motion.circle
+                      cx="88"
+                      cy="14"
+                      r="4"
+                      fill="#FF9933"
+                      animate={{ scale: [0.9, 1.4, 0.9] }}
+                      transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                      style={{ transformOrigin: "88px 14px" }}
+                    />
                   </svg>
                 )}
 
                 {step.graphicType === "bars" && (
-                  <div className="flex items-end gap-1.5 opacity-40 group-hover:opacity-90 transition-opacity duration-300 h-9 sm:h-11">
-                    <div className="w-1.5 sm:w-2 h-3 bg-neutral-400 dark:bg-zinc-600 group-hover:bg-brand-500/50 rounded-full transition-all duration-300 group-hover:h-4" />
-                    <div className="w-1.5 sm:w-2 h-6 bg-neutral-400 dark:bg-zinc-500 group-hover:bg-brand-500/70 rounded-full transition-all duration-300 group-hover:h-8" />
-                    <div className="w-1.5 sm:w-2 h-4 bg-neutral-400 dark:bg-zinc-600 group-hover:bg-brand-500/60 rounded-full transition-all duration-300 group-hover:h-6" />
-                    <div className="w-1.5 sm:w-2 h-8 sm:h-10 bg-brand-500 rounded-full transition-all duration-300 group-hover:h-11" />
-                    <div className="w-1.5 sm:w-2 h-5 bg-neutral-400 dark:bg-zinc-500 group-hover:bg-brand-500/60 rounded-full transition-all duration-300 group-hover:h-7" />
-                  </div>
+                  <svg className="w-20 h-12 sm:w-24 sm:h-14 opacity-90 group-hover:opacity-100 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 96 52" fill="none">
+                    <path d="M4 32 H20 L28 16 L38 40 L48 12 L58 34 L66 24 L74 32 H92" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-neutral-400 dark:text-zinc-500" />
+                    <motion.path
+                      d="M4 32 H20 L28 16 L38 40 L48 12 L58 34 L66 24 L74 32 H92"
+                      stroke="#FF9933"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray="40 120"
+                      animate={{ strokeDashoffset: [160, 0] }}
+                      transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    />
+                  </svg>
                 )}
 
                 {step.graphicType === "document" && (
-                  <div className="size-10 sm:size-12 rounded-xl border border-neutral-300 dark:border-white/20 group-hover:border-brand-500/50 bg-neutral-50 dark:bg-white/[0.02] p-2 flex flex-col justify-between opacity-45 group-hover:opacity-90 transition-all duration-300">
-                    <div className="w-5 h-1 bg-brand-500 rounded-full" />
-                    <div className="w-full h-0.5 bg-neutral-300 dark:bg-zinc-600 rounded-full" />
-                    <div className="w-6 h-0.5 bg-neutral-300 dark:bg-zinc-600 rounded-full" />
-                    <div className="w-4 h-0.5 bg-brand-500/60 rounded-full" />
-                  </div>
+                  <svg className="w-20 h-12 sm:w-24 sm:h-14 opacity-90 group-hover:opacity-100 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 96 52" fill="none">
+                    <path d="M8 42 Q 32 40, 48 26 T 88 10" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" strokeLinecap="round" className="text-neutral-400 dark:text-zinc-500" />
+                    <motion.path
+                      d="M8 42 Q 32 40, 48 26 T 88 10"
+                      stroke="#FF9933"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray="35 90"
+                      animate={{ strokeDashoffset: [125, 0] }}
+                      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                    <motion.circle
+                      cx="88"
+                      cy="10"
+                      r="4"
+                      fill="#FF9933"
+                      animate={{ scale: [0.85, 1.45, 0.85], opacity: [0.7, 1, 0.7] }}
+                      transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                      style={{ transformOrigin: "88px 10px" }}
+                    />
+                  </svg>
                 )}
               </div>
             </motion.div>

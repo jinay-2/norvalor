@@ -23,8 +23,8 @@ export default function PricingSection() {
           </p>
         </div>
 
-        {/* 3 Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        {/* 3 Pricing Cards (horizontal snap scroll on phone, 3-col grid on md+) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-6 px-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 lg:gap-8 items-stretch">
           {TIERS.map((tier, idx) => (
             <motion.div
               key={tier.name}
@@ -32,7 +32,7 @@ export default function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.12 }}
-              className={`relative p-8 sm:p-10 rounded-3xl border flex flex-col justify-between transition-all duration-300 ${tier.popular
+              className={`w-[280px] sm:w-[320px] md:w-auto snap-center shrink-0 relative p-6 sm:p-8 md:p-10 rounded-3xl border flex flex-col justify-between transition-all duration-300 ${tier.type.toLowerCase().includes("retainer")
                   ? "bg-white dark:bg-[#0c121d] border-brand-500/40 shadow-md dark:shadow-none ring-1 ring-brand-500/30"
                   : "bg-white dark:bg-[#090e16]/80 hover:bg-neutral-50 dark:hover:bg-[#0c121d]/80 border-neutral-200 dark:border-white/[0.08] shadow-sm hover:shadow-md"
                 }`}
@@ -57,7 +57,7 @@ export default function PricingSection() {
                 <a
                   href="#contact"
                   onClick={(e) => handleSectionLinkClick(e, "contact")}
-                  className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${tier.popular
+                  className={`w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 ${tier.type.toLowerCase().includes("retainer")
                       ? "bg-brand-500 hover:bg-brand-400 text-black shadow-sm hover:scale-[1.02]"
                       : "bg-neutral-100 hover:bg-neutral-200 dark:bg-white/[0.05] dark:hover:bg-white/10 text-neutral-900 dark:text-white border border-neutral-200 dark:border-white/10"
                     }`}

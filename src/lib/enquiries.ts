@@ -38,7 +38,6 @@ export async function submitEnquiry(payload: {
     company: payload.company.trim(),
     message: payload.message.trim(),
     status: "new",
-    notes: "",
     createdAt: new Date().toISOString(),
   });
   return ref.id;

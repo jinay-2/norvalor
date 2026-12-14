@@ -12,7 +12,7 @@ export default function Ticker() {
       <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#F5F7FA] dark:from-[#06090e] to-transparent z-10 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#F5F7FA] dark:from-[#06090e] to-transparent z-10 pointer-events-none" />
 
-      <div className="flex w-max animate-marquee gap-8 items-center">
+      <div className="flex w-max animate-marquee [animation-duration:55s] md:[animation-duration:30s] gap-8 items-center">
         {[...repeatedItems, ...repeatedItems].map((item, idx) => (
           <div key={idx} className="flex items-center gap-8 whitespace-nowrap">
             <span className="font-mono text-xs font-semibold tracking-widest text-neutral-800 dark:text-zinc-400 uppercase">

@@ -32,23 +32,23 @@ export default function ReadinessAudit() {
   };
 
   return (
-    <section id="check" className="relative py-24 md:py-32 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-x-clip">
+    <section id="check" className="relative py-12 sm:py-24 md:py-32 bg-[#F5F7FA] dark:bg-[#06090e] border-b border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-x-clip">
       <div id="readiness" className="absolute -top-20" />
 
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 lg:gap-16 items-start">
           {/* Left Column: Heading & Result Verdict */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-tight">
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-tight">
               {readiness.titlePrefix} <span className="text-brand-500">{readiness.titleAccent}</span>
             </h2>
 
-            <p className="mt-4 text-base sm:text-lg text-neutral-700 dark:text-zinc-400 font-normal leading-relaxed">
+            <p className="mt-2 sm:mt-4 text-xs sm:text-lg text-neutral-700 dark:text-zinc-400 font-normal leading-relaxed">
               {readiness.subtitle}
             </p>
 
             {/* Score & Verdict Card */}
-            <div className="mt-8 p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0a0f19] border border-neutral-200 dark:border-white/10 shadow-sm dark:shadow-2xl relative overflow-hidden">
+            <div className="mt-4 sm:mt-8 p-4 sm:p-7 rounded-2xl bg-white dark:bg-[#0a0f19] border border-neutral-200 dark:border-white/10 shadow-sm dark:shadow-2xl relative overflow-hidden">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono text-neutral-500 dark:text-zinc-400 uppercase tracking-wider">
                   Readiness Score
@@ -109,7 +109,7 @@ export default function ReadinessAudit() {
           </div>
 
           {/* Right Column: 5 Checkbox Items */}
-          <div className="lg:col-span-7 flex flex-col gap-3">
+          <div className="lg:col-span-7 flex flex-col gap-2 sm:gap-3">
             {QUESTIONS.map((q) => {
               const isChecked = selected.includes(q.id);
               return (
@@ -117,7 +117,7 @@ export default function ReadinessAudit() {
                   key={q.id}
                   onClick={() => toggleItem(q.id)}
                   className={cn(
-                    "cursor-pointer group p-5 sm:p-6 rounded-2xl border transition-all duration-300 flex items-center gap-4",
+                    "cursor-pointer group p-3 sm:p-6 rounded-xl sm:rounded-2xl border transition-all duration-300 flex items-center gap-3 sm:gap-4",
                     isChecked
                       ? "bg-white dark:bg-[#0c121d] border-brand-500/40 shadow-sm"
                       : "bg-white/80 dark:bg-[#080d16] hover:bg-white dark:hover:bg-[#0c121d]/70 border-neutral-200 dark:border-white/[0.08] hover:border-neutral-300 dark:hover:border-white/15"
@@ -125,16 +125,16 @@ export default function ReadinessAudit() {
                 >
                   <div
                     className={cn(
-                      "size-6 rounded-md border flex items-center justify-center shrink-0 transition-all duration-200",
+                      "size-5 sm:size-6 rounded-md border flex items-center justify-center shrink-0 transition-all duration-200",
                       isChecked
                         ? "bg-brand-500 border-brand-500 text-black"
                         : "border-neutral-300 dark:border-white/20 bg-neutral-100 dark:bg-white/[0.03] group-hover:border-brand-500/40"
                     )}
                   >
-                    {isChecked && <Check className="size-4 stroke-[3]" />}
+                    {isChecked && <Check className="size-3.5 sm:size-4 stroke-[3]" />}
                   </div>
 
-                  <span className="text-base sm:text-lg font-medium text-neutral-900 dark:text-white select-none">
+                  <span className="text-xs sm:text-lg font-medium text-neutral-900 dark:text-white select-none">
                     {q.text}
                   </span>
                 </div>

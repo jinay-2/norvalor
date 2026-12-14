@@ -53,7 +53,7 @@ export default function Footer() {
       className="relative w-full bg-[#050811] dark:bg-[#04060a] text-white border-t border-neutral-200 dark:border-white/[0.08] transition-colors duration-300 overflow-hidden"
     >
       {/* 1. Contact Form Section */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 sm:pt-24 pb-16 relative z-10 w-full">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-16 sm:pt-24 pb-6 sm:pb-10 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-16 border-b border-white/[0.08]">
           {/* Left Column: Heading & Contact Info */}
           <div className="lg:col-span-6 flex flex-col items-start">
@@ -70,12 +70,12 @@ export default function Footer() {
               Tell us your device class, target markets and timeline. We will map your exact compliance roadmap.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="mt-8 flex flex-row flex-wrap items-center gap-2.5 sm:gap-4">
               <a
                 href="https://www.linkedin.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02]"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold text-black bg-brand-500 hover:bg-brand-400 transition-all duration-300 shadow-sm hover:scale-[1.02] whitespace-nowrap"
               >
                 <span>Connect on LinkedIn</span>
                 <ArrowUpRight className="size-4" />
@@ -83,7 +83,7 @@ export default function Footer() {
 
               <a
                 href="mailto:info@norvalor.com"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-sans font-medium text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-sans font-medium text-zinc-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors whitespace-nowrap"
               >
                 <span>info@norvalor.com</span>
               </a>
@@ -121,7 +121,7 @@ export default function Footer() {
                     Brief Submitted
                   </h4>
                   <p className="text-xs text-zinc-400 mt-2 max-w-xs">
-                    Opening your email client to send your brief directly to our engineering team.
+                    Thank you for reaching out. Our principal consultant will review your brief and contact you within 48 hours.
                   </p>
                 </div>
               ) : (
@@ -202,7 +202,7 @@ export default function Footer() {
       </div>
 
       {/* 2. Grand Footer Banner (Top Nav, Giant Wireframe NORVALOR & Legal Bottom Bar) */}
-      <div className="relative w-full pt-10 sm:pt-14 pb-8 select-none">
+      <div className="relative w-full pt-2 sm:pt-6 pb-6 sm:pb-8 select-none">
 
 
 
@@ -279,13 +279,7 @@ export default function Footer() {
               Terms of Service
             </Link>
             <span>&middot;</span>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-1.5 hover:text-brand-500 transition-colors focus:outline-none"
-            >
-              <span>BACK TO TOP</span>
-              <ArrowUp className="size-3.5" />
-            </button>
+
           </div>
         </div>
 
