@@ -34,7 +34,7 @@ export default function Navbar() {
       <header className="fixed top-4 md:top-6 inset-x-0 z-50 px-1 lg:px-5 pointer-events-none">
         <div
           className={cn(
-            "max-w-7xl mx-auto pointer-events-auto transition-all duration-500",
+            "max-w-[1340px] mx-auto pointer-events-auto transition-all duration-500",
             isScrolled ? "scale-[0.99]" : "scale-100"
           )}
         >
