@@ -32,12 +32,7 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-4 md:top-6 inset-x-0 z-50 px-6 lg:px-12 pointer-events-none">
-        <div
-          className={cn(
-            "max-w-7xl mx-auto pointer-events-auto transition-all duration-500",
-            isScrolled ? "scale-[0.99]" : "scale-100"
-          )}
-        >
+        <div className="max-w-7xl mx-auto pointer-events-auto transition-all duration-500">
         <nav
           className={cn(
             "flex items-center justify-between px-5 md:px-7 py-3 md:py-3.5 rounded-full border transition-all duration-300",
